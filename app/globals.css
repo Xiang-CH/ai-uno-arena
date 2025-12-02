@@ -41,9 +41,10 @@
 
   /* Game-specific theme variables */
   --game-table-bg: oklch(0.18 0.04 165);
-  --game-table-felt: oklch(21.099% 0.05005 155.36 / 0.916);
+  --game-table-felt: oklch(26.059% 0.04037 156.568 / 0.514);
   --game-table-border: oklch(0.35 0.05 165);
   --game-deck-bg: oklch(0.2 0.03 180);
+
   --game-card-red: oklch(0.55 0.22 25);
   --game-card-blue: oklch(0.5 0.18 250);
   --game-card-green: oklch(0.55 0.2 145);
@@ -160,12 +161,12 @@
   @keyframes player-ring-glow {
     0%,
     100% {
-	      /* Use the dedicated game glow color instead of the generic ring color,
+      /* Use the dedicated game glow color instead of the generic ring color,
 	         so this works even if the Tailwind color variables change format. */
-	      box-shadow: 0 0 0 0 var(--game-active-glow);
+      box-shadow: 0 0 0 0 var(--game-active-glow);
     }
     50% {
-	      box-shadow: 0 0 24px 6px var(--game-active-glow);
+      box-shadow: 0 0 24px 6px var(--game-active-glow);
     }
   }
 
@@ -173,9 +174,154 @@
     animation: player-ring-glow 1.2s ease-in-out infinite;
   }
 
-	/* Explicit active player border so it's visible even if ring utilities break */
-	.player-edge-active {
-	  border: 2px solid var(--game-active-glow);
-	  box-shadow: 0 0 0 2px var(--game-active-glow);
-	}
+  /* Explicit active player border so it's visible even if ring utilities break */
+  .player-edge-active {
+    /* Only change the border color and outer glow so size stays constant */
+    border-color: var(--game-active-glow);
+    box-shadow: 0 0 0 2px var(--game-active-glow);
+  }
+
+  @keyframes discard-card-play {
+    0% {
+      transform: translateY(24px) scale(0.7) rotate(-8deg);
+      opacity: 0;
+    }
+    55% {
+      transform: translateY(-6px) scale(1.08) rotate(4deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  .card-play-animation {
+    animation: discard-card-play 0.55s ease-out;
+    transform-origin: center;
+  }
+
+  @keyframes deck-card-draw {
+    0% {
+      transform: translateY(0) scale(1);
+    }
+    30% {
+      transform: translateY(-10px) scale(1.05);
+    }
+    60% {
+      transform: translateY(4px) scale(0.95);
+    }
+    100% {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .deck-draw-animation {
+    animation: deck-card-draw 0.8s ease-in-out;
+  }
+
+  @keyframes reverse-spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    40% {
+      transform: rotate(180deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .reverse-spin-animation {
+    animation: reverse-spin 0.9s ease-out;
+  }
+
+  @keyframes action-callout-pop {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+    }
+    40% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  .action-callout {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(8, 8, 8, 0.7);
+    color: #fff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    pointer-events: none;
+    animation: action-callout-pop 1.1s ease-out forwards;
+    min-width: 140px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+  }
+
+  .action-callout-block {
+    background: rgba(255, 71, 87, 0.95);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .action-callout-draw {
+    background: rgba(59, 130, 246, 0.9);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .action-callout-reverse {
+    background: radial-gradient(
+      circle at 10% 20%,
+      rgba(16, 185, 129, 0.95),
+      rgba(45, 212, 191, 0.9)
+    );
+    border-color: rgba(17, 24, 39, 0.7);
+    box-shadow: 0 16px 40px rgba(5, 150, 105, 0.65);
+  }
+
+  .action-callout-title {
+    display: block;
+    font-size: 0.7rem;
+  }
+
+  .action-callout-subtitle {
+    display: block;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    opacity: 0.85;
+  }
+
+  .player-blocked-overlay {
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    background: rgb(246, 119, 119, 0.956);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: 2px solid rgba(254, 249, 195, 0.9);
+    box-shadow: 0 16px 40px rgba(127, 29, 29, 0.8);
+    transform: rotate(-4deg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .player-blocked-title {
+    font-size: 0.9rem;
+  }
 }

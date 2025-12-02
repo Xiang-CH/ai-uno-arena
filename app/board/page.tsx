@@ -1,15 +1,19 @@
-import type { GameState, Player, Card } from "@/lib/uno-types"
-import { GameBoard } from "@/components/game-board"
-import { Metadata } from "next"
+import type { GameState, Player, Card } from "@/lib/uno-types";
+import { GameBoard } from "@/components/game-board";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Game Board | AI Uno Arena",
   description: "A list of all possible Uno card types rendered below.",
-}
+};
 
 // Mock data for display purposes
-function createMockCard(id: string, color: Card["color"], value: Card["value"]): Card {
-  return { id, color, value }
+function createMockCard(
+  id: string,
+  color: Card["color"],
+  value: Card["value"],
+): Card {
+  return { id, color, value };
 }
 
 const mockPlayers: Player[] = [
@@ -63,7 +67,7 @@ const mockPlayers: Player[] = [
     isAI: true,
     model: "llama-3",
   },
-]
+];
 
 const mockGameState: GameState = {
   players: mockPlayers,
@@ -74,11 +78,10 @@ const mockGameState: GameState = {
   winner: null,
   direction: "clockwise",
   drawCount: 0,
-	  gameHistory: [],
-	  finishedPlayerIds: [],
-}
+  gameHistory: [],
+  finishedPlayerIds: [],
+};
 
 export default function BoardPage() {
-  return <GameBoard initialGameState={mockGameState} />
+  return <GameBoard initialGameState={mockGameState} />;
 }
-
