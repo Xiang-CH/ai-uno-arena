@@ -18,7 +18,7 @@ export function getProviderFromId(id: string): string {
 }
 
 export const AI_MODELS: AIModel[] = [
-  { id: "openai/gpt-5-nano", name: "GPT-5 Nano" },
+  { id: "openai/gpt-5-mini", name: "GPT-5 Mini" },
   { id: "anthropic/claude-haiku-4.5", name: "Claude 4.5 Haiku" },
   { id: "google/gemini-2.5-flash-lite", name: "Gemini 2.5 Flash Lite" },
   {
