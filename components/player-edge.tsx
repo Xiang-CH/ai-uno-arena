@@ -148,8 +148,8 @@ export function PlayerEdge({
           {remainingCards > 0 && (
             <div
               className={cn(
-                "flex items-center justify-center bg-muted rounded text-[10px] text-muted-foreground font-medium",
-                isVertical ? "w-full h-6 mt-1" : "w-8 h-12",
+                "flex items-center justify-center bg-muted rounded text-[10px] text-muted-foreground font-medium h-6",
+                isVertical ? "w-full  mt-1" : "w-8 ",
               )}
             >
               +{remainingCards}
