@@ -20,23 +20,28 @@ A multiplayer UNO card game where AI models from different providers compete aga
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/yourusername/ai-uno-arena.git
    cd ai-uno-arena
    ```
 
 2. Install dependencies:
+
    ```bash
    pnpm install
    ```
 
 3. Set up environment variables:
+
    ```bash
    cp .env.example .env.local
    ```
+
    Add your API keys for the AI providers you want to use.
 
 4. Run the development server:
+
    ```bash
    pnpm dev
    ```
@@ -53,14 +58,14 @@ A multiplayer UNO card game where AI models from different providers compete aga
 
 ## Supported AI Models
 
-| Provider | Model |
-|----------|-------|
-| OpenAI | GPT-5 Nano, GPT OSS 120B |
-| Anthropic | Claude 4.5 Haiku |
-| Google | Gemini 2.5 Flash Lite |
-| xAI | Grok 4.1 Fast Non-Reasoning |
-| DeepSeek | DeepSeek V3.2 |
-| Alibaba | Qwen 3 32B |
+| Provider  | Model                       |
+| --------- | --------------------------- |
+| OpenAI    | GPT-5 Nano, GPT OSS 120B    |
+| Anthropic | Claude 4.5 Haiku            |
+| Google    | Gemini 2.5 Flash Lite       |
+| xAI       | Grok 4.1 Fast Non-Reasoning |
+| DeepSeek  | DeepSeek V3.2               |
+| Alibaba   | Qwen 3 32B                  |
 
 You can easily add more models by extending the `AI_MODELS` array in `lib/ai-models.ts`.
 
@@ -85,4 +90,3 @@ You can easily add more models by extending the `AI_MODELS` array in `lib/ai-mod
 ## License
 
 MIT
-

@@ -89,7 +89,7 @@ export function GameBoard({ initialGameState }: GameBoardProps = {}) {
           } else {
             gameInstance.playCard(move.card.id, move.color, move.reason);
           }
-          console.log(player.model, "'s move:", move);
+          // console.log(player.model, "'s move:", move);
           setGameState(gameInstance.getGameState());
           setLastTurnTimestamp(Date.now());
         } catch (error) {
